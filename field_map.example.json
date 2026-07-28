@@ -1,0 +1,30 @@
+{
+  "_说明": "语义名 → 简道云字段 widget ID。widget ID 在「开放平台 >> 参数说明」选择应用/表单后查询，填入后重命名为 field_map.json",
+  "file": "_widget_发票文件附件",
+  "status": "_widget_识别状态下拉框",
+  "remark": "_widget_识别备注",
+  "invoice_type": "_widget_发票类别",
+  "invoice_number": "_widget_发票号码",
+  "invoice_code": "_widget_发票代码",
+  "invoice_date": "_widget_开票日期",
+  "buyer_name": "_widget_购买方名称",
+  "seller_name": "_widget_销售方名称",
+  "total_amount": "_widget_金额合计",
+  "tax_rate": "_widget_税率",
+  "total_tax": "_widget_税额合计",
+  "total_with_tax": "_widget_价税合计",
+  "total_with_tax_cn": "_widget_价税合计大写",
+  "items": {
+    "_widget_项目明细子表单": {
+      "_注释": "子表单键名换成子表单控件的真实ID；子字段只填点号后面那段（参数说明页显示为 父ID.子ID，API 只用子ID，本服务也会自动剥离父前缀）",
+      "name": "_widget_项目名称",
+      "spec": "_widget_规格型号",
+      "unit": "_widget_单位",
+      "quantity": "_widget_数量",
+      "unit_price": "_widget_单价",
+      "amount": "_widget_金额",
+      "tax_rate": "_widget_税率",
+      "tax": "_widget_税额"
+    }
+  }
+}

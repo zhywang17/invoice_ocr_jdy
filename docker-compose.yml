@@ -1,0 +1,54 @@
+services:
+  app:
+    build: .
+    image: invoice-api-app
+    # 仅绑定本机回环：caddy 经容器内网访问；若用宿主机现有 Apache/Nginx 反代则走 127.0.0.1:8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: [.env]
+    environment:
+      # compose 内网地址，覆盖 .env 中的本地默认值
+      PADDLE_OCR_URL: http://ocr:8080
+      DATA_DIR: /srv/data
+    volumes:
+      - ./data:/srv/data
+      - ./field_map.json:/srv/field_map.json:ro
+    depends_on:
+      - ocr
+    restart: unless-stopped
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ocr:
+    build: ./ocr
+    image: invoice-api-ocr
+    restart: unless-stopped
+    networks: [internal]
+    # 不暴露任何端口到公网，仅 app 容器内网访问
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?请在 .env 中配置 DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+    networks: [internal]
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:

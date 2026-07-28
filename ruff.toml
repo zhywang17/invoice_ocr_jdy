@@ -1,0 +1,7 @@
+target-version = "py311"
+
+[lint]
+# FastAPI 路由参数 File(...)/Query(...) 是官方惯用法
+[lint.per-file-ignores]
+"ocr/ocr_server.py" = ["B008"]
+"tests/*" = ["PLR2004"]

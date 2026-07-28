@@ -1,0 +1,5 @@
+# Caddy 自动申请并续期 Let's Encrypt 证书（需要 DOMAIN 指向本机公网 IP）
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8000
+}

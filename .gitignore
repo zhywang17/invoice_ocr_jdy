@@ -1,0 +1,20 @@
+# 环境与服务
+.env
+data/
+*.db
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# 字段映射（含表单真实 widget ID，按环境配置）
+field_map.json
+
+# 样票（真实发票，隐私）
+tests/samples/
+tmp/
+
+# 上传归档等二进制产物
+*.zip
